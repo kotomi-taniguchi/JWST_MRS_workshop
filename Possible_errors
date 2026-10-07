@@ -106,4 +106,3 @@ source .venv/bin/activate
 python -c "import platform; print(platform.machine())"   # should print arm64
 pip install --upgrade pip
 pip install jwst   # plus any other packages you need Rebuilding is cleaner than reinstalling only NumPy, because other compiled packages in the venv (SciPy, astropy, gwcs, etc.) probably have the same mismatch.
-If uname -m already says arm64 but platform.machine() says x86_64, paste the output of the commands in step 1 and I can pin down where the Intel interpreter is coming from.
