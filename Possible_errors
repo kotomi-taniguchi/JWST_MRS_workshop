@@ -60,9 +60,7 @@ ImportError:
 
 IMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!
 
-Importing the numpy C-extensions failed. This error can happen for
-many reasons, often due to issues with your setup or how NumPy was
-installed.
+Importing the numpy C-extensions failed. This error can happen for many reasons, often due to issues with your setup or how NumPy was installed.
 
 We have compiled some common reasons and troubleshooting tips at:
 
@@ -76,14 +74,13 @@ Please note and check the following:
 and make sure that they are the versions you expect.
 
 Please carefully study the information and documentation linked above.
-This is unlikely to be a NumPy issue but will be caused by a bad install
-or environment on your machine.
+This is unlikely to be a NumPy issue but will be caused by a bad install or environment on your machine.
 
 Original error was: dlopen(/Users/taniguchikotomi/Desktop/JWST_MRS_Reduction/WR140test/.venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-darwin.so, 0x0002): tried: '/Users/taniguchikotomi/Desktop/JWST_MRS_Reduction/WR140test/.venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-darwin.so' (mach-o file, but is an incompatible architecture (have (arm64), need (x86_64)))
 
 
 
-Solution
+Solutions
 This means your Python interpreter is running as Intel (x86_64), but the NumPy installed in your .venv was built for Apple Silicon (arm64). Python can't load a compiled library built for a different CPU architecture. This usually happens when the venv was created or packages were installed in one mode (native arm64), and then Python was launched in another (x86_64 via Rosetta), or the reverse.
 1. Find out what's running as x86_64. Run these from the same terminal (or Jupyter kernel) where you got the error:
 
@@ -96,6 +93,7 @@ python -c "import platform; print(platform.machine())"On an M-series Mac, all of
 Terminal running under Rosetta:uname -m shows x86_64. Fix it in Finder → Applications → Utilities → Terminal (or iTerm) → Get Info → uncheck "Open using Rosetta," then reopen the terminal.
 Intel Python install: a Python from /usr/local/... (Intel Homebrew) or an Intel Anaconda/Miniconda. Use an arm64 Python instead, such as /opt/homebrew/bin/python3.12 (Apple Silicon Homebrew), the python.org installer, or Miniforge for arm64.
 Jupyter/VS Code kernel: the notebook kernel may point to a different (x86_64) interpreter than your terminal. Select the .venv interpreter explicitly.
+
 2. Rebuild the venv with an arm64 Python. Once uname -m and your Python both report arm64:
 
 bash
@@ -105,4 +103,5 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -c "import platform; print(platform.machine())"   # should print arm64
 pip install --upgrade pip
-pip install jwst   # plus any other packages you need Rebuilding is cleaner than reinstalling only NumPy, because other compiled packages in the venv (SciPy, astropy, gwcs, etc.) probably have the same mismatch.
+pip install jwst   # plus any other packages you need 
+Rebuilding is cleaner than reinstalling only NumPy, because other compiled packages in the venv (SciPy, astropy, gwcs, etc.) probably have the same mismatch.
